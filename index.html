@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DailyMart POS System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🛒 DailyMart POS</h1>
+    <p>Supermarket Management System</p>
+</header>
+
+<div class="container">
+
+    <section class="panel">
+        <h2>Customer Details</h2>
+        <input type="text" id="customer" placeholder="Customer Name">
+        <button onclick="addCustomer()">Add Customer</button>
+        <div id="customers"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Product Management</h2>
+        <input type="text" id="productName" placeholder="Product Name">
+        <input type="number" id="productPrice" placeholder="Price">
+        <input type="number" id="productStock" placeholder="Stock Quantity">
+        <button onclick="addProduct()">Add Product</button>
+        <div id="products"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Available Products</h2>
+        <div id="productList"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Shopping Cart</h2>
+        <div id="cart"></div>
+        <h3 id="total">Total: Rs. 0.00</h3>
+        <button onclick="checkout()">Generate Bill</button>
+    </section>
+
+    <section class="panel">
+        <h2>Receipt</h2>
+        <div id="receipt">No receipt yet.</div>
+    </section>
+
+    <section class="panel">
+        <h2>Order History</h2>
+        <div id="orders"></div>
+    </section>
+
+</div>
+
+<footer>
+    <p>DailyMart POS System | Internet Technology</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
