@@ -1,64 +1,181 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DailyMart POS System</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailyMart POS System</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-<header>
-    <h1>🛒 DailyMart POS</h1>
-    <p>Supermarket Management System</p>
-</header>
+    <header class="site-header">
+        <h1>🛒 DailyMart POS</h1>
+        <p>Supermarket Point of Sale & Management System</p>
+    </header>
 
-<div class="container">
+    <main class="container">
 
-    <section class="panel">
-        <h2>Customer Details</h2>
-        <input type="text" id="customer" placeholder="Customer Name">
-        <button onclick="addCustomer()">Add Customer</button>
-        <div id="customers"></div>
-    </section>
+        <!-- Customer Management -->
+        <section class="panel">
+            <h2>Customer Management</h2>
 
-    <section class="panel">
-        <h2>Product Management</h2>
-        <input type="text" id="productName" placeholder="Product Name">
-        <input type="number" id="productPrice" placeholder="Price">
-        <input type="number" id="productStock" placeholder="Stock Quantity">
-        <button onclick="addProduct()">Add Product</button>
-        <div id="products"></div>
-    </section>
+            <form id="customerForm" class="form-row">
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Customer name"
+                    required
+                >
 
-    <section class="panel">
-        <h2>Available Products</h2>
-        <div id="productList"></div>
-    </section>
+                <button type="submit" id="customerSubmit">
+                    Add Customer
+                </button>
 
-    <section class="panel">
-        <h2>Shopping Cart</h2>
-        <div id="cart"></div>
-        <h3 id="total">Total: Rs. 0.00</h3>
-        <button onclick="checkout()">Generate Bill</button>
-    </section>
+                <button type="button" id="cancelCustomerEdit"
+                    class="secondary hidden">
+                    Cancel
+                </button>
+            </form>
 
-    <section class="panel">
-        <h2>Receipt</h2>
-        <div id="receipt">No receipt yet.</div>
-    </section>
+            <div id="customers" class="list"></div>
+        </section>
 
-    <section class="panel">
-        <h2>Order History</h2>
-        <div id="orders"></div>
-    </section>
+        <!-- Product Management -->
+        <section class="panel">
+            <h2>Product Management</h2>
 
-</div>
+            <form id="productForm" class="form-grid">
 
-<footer>
-    <p>DailyMart POS System | Internet Technology</p>
-</footer>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Product name"
+                    required
+                >
 
-<script src="script.js"></script>
+                <input
+                    type="number"
+                    id="productPrice"
+                    placeholder="Price (Rs.)"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="productStock"
+                    placeholder="Stock quantity"
+                    min="0"
+                    required
+                >
+
+                <div class="form-actions">
+                    <button type="submit" id="productSubmit">
+                        Add Product
+                    </button>
+
+                    <button type="button" id="cancelProductEdit"
+                        class="secondary hidden">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="products" class="list"></div>
+        </section>
+
+        <!-- Available Products -->
+        <section class="panel">
+            <h2>Available Products</h2>
+
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products..."
+            >
+
+            <div id="productList" class="list"></div>
+        </section>
+
+        <!-- Shopping Cart -->
+        <section class="panel">
+            <h2>Shopping Cart & Billing</h2>
+
+            <label for="checkoutCustomer">
+                Select Customer
+            </label>
+
+            <select id="checkoutCustomer">
+                <option value="">Select a customer</option>
+            </select>
+
+            <div id="cart" class="list"></div>
+
+            <div class="bill-line">
+                <span>Subtotal</span>
+                <strong id="subtotal">Rs. 0.00</strong>
+            </div>
+
+            <div class="tax-row">
+                <label for="taxRate">Tax rate (%)</label>
+                <input
+                    type="number"
+                    id="taxRate"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value="5"
+                >
+            </div>
+
+            <div class="bill-line">
+                <span>Tax amount</span>
+                <strong id="taxAmount">Rs. 0.00</strong>
+            </div>
+
+            <div class="bill-line grand-total">
+                <span>Final Total</span>
+                <strong id="total">Rs. 0.00</strong>
+            </div>
+
+            <button id="checkoutButton" class="checkout" type="button">
+                Complete Sale & Generate Receipt
+            </button>
+
+            <p class="hint">
+                Tax rate is set to 5% as a sample.
+            </p>
+        </section>
+
+        <!-- Receipt -->
+        <section class="panel">
+            <h2>Receipt</h2>
+
+            <div id="receipt" class="empty">
+                No receipt generated yet.
+            </div>
+        </section>
+
+        <!-- Order History -->
+        <section class="panel full-width">
+            <h2>Order History</h2>
+
+            <div id="orders" class="list"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            DailyMart POS System |
+            Internet Technology Coursework
+        </p>
+    </footer>
+
 </body>
 </html>
